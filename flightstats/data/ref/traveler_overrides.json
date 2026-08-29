@@ -1,0 +1,19 @@
+{
+  "_meta": {
+    "purpose": "Bookings that arrive in this mailbox but were ticketed to someone else. Without this, flights bought for family inflate the owner's own totals and skew 'most frequent destination'.",
+    "how_to_extend": "Add a rule with a date window, optional airline, and directional routes. Matching records get is_self=false and are excluded from headline stats but remain in the dataset, tagged with booked_for."
+  },
+  "not_self": [
+    {
+      "id": "G2E7V8-parents-manila-2027",
+      "booked_for": "Irwin Ansher & Aurora Reyes",
+      "reason": "United eTicket G2E7V8 is ticketed to ANSHER/IRWIN and REYES/AURORAOLIVIARODRIGUEZ. Daniel's own January 2027 routing is JFK-HND, NRT-CEB, CEB-SIN, so he is not aboard the Miami-San Francisco-Manila itinerary.",
+      "match": {
+        "date_from": "2026-12-01",
+        "date_to": "2027-03-31",
+        "airline": "UA",
+        "routes": ["MIA-SFO", "SFO-MNL", "MNL-SFO", "SFO-MIA"]
+      }
+    }
+  ]
+}

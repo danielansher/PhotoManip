@@ -1,0 +1,23 @@
+{"pnr":"GZ3JYE","date":"2026-07-24","route":"BNA-LGA","trip":"one-way","src":"navan","thread":"19f49dd4129547fe"}
+{"pnr":"GZAR2A","date":"2026-07-23","route":"LGA-BNA","trip":"one-way","src":"navan","thread":"19f49dd1728d5d56","airline":"DL","flight":"2748","dep":"13:55","arr":"15:31","cabin":"Economy","fare_class":"S","seat":"16B","price_usd":341.80,"traveler":"Daniel Eulogio Ansher","purpose":"Whisper Aero On-Site"}
+{"pnr":"GX8F8D","date":"2026-10-28","route":"AUS-JFK","trip":"one-way","src":"navan","thread":"19f3f015bea8ed3e"}
+{"pnr":"GXK5NX","date":"2026-10-26","route":"JFK-AUS","trip":"one-way","src":"navan","thread":"19f3ed08a3f3319b"}
+{"pnr":"JNECTC","date":"2026-07-10","route":"AUS-JFK","trip":"one-way","src":"navan","thread":"19ed5fe117304489"}
+{"pnr":"JNMZCX","date":"2026-07-06","route":"JFK-AUS","trip":"one-way","src":"navan","thread":"19ed5fdefc493768"}
+{"pnr":"JL5CZO","date":"2026-08-23","route":"GSO-LGA","trip":"one-way","src":"navan","thread":"19ed5fcb7c9d6454"}
+{"pnr":"JL8R5X","date":"2026-08-21","route":"LGA-GSO","trip":"one-way","src":"navan","thread":"19ed5fc80029c53d"}
+{"pnr":"HTXQAY","date":"2026-05-09","route":"LHR-JFK","trip":"one-way","src":"navan","thread":"19de82299baea6d5"}
+{"pnr":"GR322C","date":"2026-05-09","route":"CDG-EWR","trip":"one-way","src":"navan","thread":"19de4285f9840cbf"}
+{"pnr":"YPOP7A","date":"2026-05-03","route":"CDG-LHR","trip":"one-way","src":"navan","thread":"19dda662613ba57f","airline":"AF","flight":"1180","dep":"18:15","cabin":"Economy","fare_class":"E","status":"cancelled"}
+{"pnr":"HSY28B","date":"2026-05-03","route":"CDG-JFK","trip":"one-way","src":"navan","thread":"19d73bfa8abbf09e"}
+{"pnr":"CM5SUQ","date":"2026-04-14","route":"JFK-LHR","trip":"one-way","src":"navan","thread":"19d6df160f56cb89"}
+{"pnr":"JE5Z27","date":"2026-04-06","route":"IAD-AUS","trip":"one-way","src":"navan","thread":"19d1fd576ea8ab60"}
+{"pnr":"F8E8GQ","date":"2026-04-03","route":"DTW-DCA","trip":"one-way","src":"navan","thread":"19d02db85726ab80"}
+{"pnr":"F8CNB6","date":"2026-04-01","route":"LGA-DTW","trip":"one-way","src":"navan","thread":"19d02db58eb2cad9"}
+{"pnr":"HL9M9F","date":"2026-04-10","route":"AUS-JFK","trip":"one-way","src":"navan","thread":"19c4fc234ea1e179"}
+{"pnr":"HMK7ST","date":"2026-04-06","route":"JFK-AUS","trip":"one-way","src":"navan","thread":"19c4fc1ecff5f766"}
+{"pnr":"GPPATD","date":"2026-06-02","route":"JFK-PDX","trip":"round-trip","src":"navan","thread":"19bfbcba0bef5655"}
+{"pnr":"H5SIDA","date":"2026-02-08","route":"JFK-AUS","trip":"round-trip","src":"navan","thread":"19bc26f7903c4d94"}
+{"pnr":"F7ZCH4","date":"2025-11-30","route":"JFK-LAX","trip":"one-way","src":"navan","thread":"19aa840ce2822052","note":"delayed; checked in -> flown"}
+{"pnr":"O34BL9","date":"2025-12-11","route":"LAX-EWR","trip":"one-way","src":"navan","thread":"19a7e4971ac1c136","note":"checked in -> flown"}
+{"pnr":"O33JZR","date":"2025-12-08","route":"EWR-LAX","trip":"one-way","src":"navan","thread":"19a7e49634601b19","airline":"UA","flight":"2191","dep":"14:45","cabin":"Economy","fare_class":"B","status":"cancelled"}
