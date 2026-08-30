@@ -55,6 +55,8 @@ ALIASES = {
     "boracay": "MPH",
     "provence": "MRS",
     "cebu": "CEB",
+    "florence": "FLR",
+    "firenze": "FLR",
 }
 
 # Cities with several commercial airports, ordered by how often a traveller

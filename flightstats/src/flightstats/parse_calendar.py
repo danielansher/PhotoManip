@@ -164,7 +164,10 @@ def parse_events(events: list[dict], prior: dict[str, int] | None = None) -> tup
         for rx in (DESC_FULL, CONCUR, SUM_CODED):
             m = rx.search(blob)
             if m:
-                seg.airline = m.group("al").upper()
+                code = m.group("al").upper()
+                if not AL._valid_code(code):
+                    continue
+                seg.airline = code
                 seg.flight_number = str(int(m.group("no")))
                 seg.origin = m.group("org").upper()
                 seg.destination = m.group("dst").upper()
@@ -175,7 +178,7 @@ def parse_events(events: list[dict], prior: dict[str, int] | None = None) -> tup
         if not matched:
             m = SUM_AUTO.match(summary)
             if m:
-                if m.group("al"):
+                if m.group("al") and AL._valid_code(m.group("al").upper()):
                     seg.airline = m.group("al").upper()
                     seg.flight_number = str(int(m.group("no")))
                 seg.origin = A.parse_location(loc)
@@ -220,7 +223,7 @@ def parse_events(events: list[dict], prior: dict[str, int] | None = None) -> tup
             if m:
                 gd = m.groupdict()
                 code = AL.to_iata(gd.get("al") or gd.get("alname"))
-                if code:
+                if code and AL._valid_code(code):
                     seg.airline = seg.airline or code
                     seg.flight_number = str(int(m.group("no")))
         if not seg.airline:

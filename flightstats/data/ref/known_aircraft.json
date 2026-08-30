@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "purpose": "Aircraft types known for certain - confirmed by the traveller or stated in a document - which outrank any inference.",
+    "matching": "A rule matches on airline + flight_number, optionally narrowed by date or an exact date range. Most specific rule wins.",
+    "how_to_add": "Append an entry with airline, flight_number, type (a key from aircraft_types.json), and note. Re-run the build."
+  },
+  "known": [
+    {
+      "airline": "VS",
+      "flight_number": "26",
+      "date": "2026-04-14",
+      "type": "A350-1000",
+      "note": "Confirmed by traveller: flew Virgin Atlantic A350-1000 JFK-LHR."
+    }
+  ]
+}

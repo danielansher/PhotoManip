@@ -1,0 +1,187 @@
+{
+  "_meta": {
+    "purpose": "Which aircraft each carrier actually operated, by role and by period. This replaces route-equipment inference for long-haul, where a 2014 route snapshot is badly out of date - it assigns 747-400s to carriers that retired them years ago and never suggests the 787s and A350s that replaced them.",
+    "roles": "long = widebody intercontinental (>5000 km); medium = 2000-5000 km; short = under 2000 km. 'from'/'to' are the years the type served that role in that fleet; null 'to' means still in service.",
+    "weight": "Higher weight = more representative of that carrier/role in that period. Ties break toward the heavier entry.",
+    "caveat": "Fleet-level likelihood, not a record of the airframe flown. Still an inference and labelled as such."
+  },
+  "fleets": {
+    "VS": [
+      {"type":"A350-1000","roles":["long"],"from":2019,"to":null,"weight":5},
+      {"type":"B787-9","roles":["long"],"from":2014,"to":null,"weight":4},
+      {"type":"A330-900","roles":["long"],"from":2022,"to":null,"weight":3},
+      {"type":"A330-300","roles":["long"],"from":2011,"to":2022,"weight":3},
+      {"type":"B747-400","roles":["long"],"from":1994,"to":2020,"weight":2}
+    ],
+    "DL": [
+      {"type":"A350-900","roles":["long"],"from":2017,"to":null,"weight":5},
+      {"type":"A330-900","roles":["long"],"from":2019,"to":null,"weight":4},
+      {"type":"A330-300","roles":["long"],"from":2006,"to":null,"weight":3},
+      {"type":"B767-300","roles":["long"],"from":1990,"to":null,"weight":3},
+      {"type":"B767-400","roles":["long"],"from":2000,"to":null,"weight":2},
+      {"type":"B747-400","roles":["long"],"from":2008,"to":2017,"weight":2},
+      {"type":"B757-200","roles":["medium"],"from":1984,"to":null,"weight":3},
+      {"type":"A321neo","roles":["medium","short"],"from":2021,"to":null,"weight":5},
+      {"type":"B737-900","roles":["medium","short"],"from":2013,"to":null,"weight":4},
+      {"type":"B737-800","roles":["medium","short"],"from":2000,"to":null,"weight":4},
+      {"type":"A321","roles":["medium","short"],"from":2016,"to":null,"weight":3},
+      {"type":"A320","roles":["medium","short"],"from":1990,"to":null,"weight":3},
+      {"type":"A319","roles":["short"],"from":1999,"to":null,"weight":3},
+      {"type":"A220-300","roles":["medium","short"],"from":2020,"to":null,"weight":3},
+      {"type":"A220-100","roles":["short"],"from":2019,"to":null,"weight":2},
+      {"type":"MD-88","roles":["short","medium"],"from":1987,"to":2020,"weight":3},
+      {"type":"E175","roles":["short"],"from":2015,"to":null,"weight":3},
+      {"type":"CRJ-900","roles":["short"],"from":2003,"to":null,"weight":2},
+      {"type":"CRJ-700","roles":["short"],"from":2001,"to":null,"weight":2}
+    ],
+    "UA": [
+      {"type":"B787-9","roles":["long"],"from":2014,"to":null,"weight":5},
+      {"type":"B787-10","roles":["long"],"from":2019,"to":null,"weight":4},
+      {"type":"B777-300","roles":["long"],"from":2016,"to":null,"weight":4},
+      {"type":"B787-8","roles":["long"],"from":2012,"to":null,"weight":3},
+      {"type":"B777-200","roles":["long"],"from":1995,"to":null,"weight":3},
+      {"type":"B767-300","roles":["long"],"from":1991,"to":null,"weight":2},
+      {"type":"B747-400","roles":["long"],"from":1989,"to":2017,"weight":2},
+      {"type":"B737-9","roles":["medium","short"],"from":2018,"to":null,"weight":4},
+      {"type":"B737-800","roles":["medium","short"],"from":1998,"to":null,"weight":4},
+      {"type":"B737-900","roles":["medium","short"],"from":2001,"to":null,"weight":3},
+      {"type":"A320","roles":["medium","short"],"from":1993,"to":null,"weight":3},
+      {"type":"A319","roles":["short"],"from":1997,"to":null,"weight":3},
+      {"type":"B757-200","roles":["medium"],"from":1989,"to":null,"weight":2},
+      {"type":"E175","roles":["short"],"from":2014,"to":null,"weight":3},
+      {"type":"CRJ-700","roles":["short"],"from":2003,"to":null,"weight":2}
+    ],
+    "AA": [
+      {"type":"B777-300","roles":["long"],"from":2013,"to":null,"weight":5},
+      {"type":"B787-9","roles":["long"],"from":2016,"to":null,"weight":4},
+      {"type":"B787-8","roles":["long"],"from":2015,"to":null,"weight":4},
+      {"type":"B777-200","roles":["long"],"from":1999,"to":null,"weight":3},
+      {"type":"B767-300","roles":["long"],"from":1988,"to":2020,"weight":2},
+      {"type":"A330-300","roles":["long"],"from":2013,"to":2020,"weight":2},
+      {"type":"B737-800","roles":["medium","short"],"from":1999,"to":null,"weight":4},
+      {"type":"B737-8","roles":["medium","short"],"from":2017,"to":null,"weight":4},
+      {"type":"A321","roles":["medium","short"],"from":2013,"to":null,"weight":4},
+      {"type":"A321neo","roles":["medium","short"],"from":2019,"to":null,"weight":3},
+      {"type":"A320","roles":["short"],"from":2013,"to":null,"weight":3},
+      {"type":"A319","roles":["short"],"from":2013,"to":null,"weight":3},
+      {"type":"E175","roles":["short"],"from":2013,"to":null,"weight":3},
+      {"type":"CRJ-900","roles":["short"],"from":2013,"to":null,"weight":2}
+    ],
+    "AS": [
+      {"type":"B737-900","roles":["medium","short"],"from":2006,"to":null,"weight":5},
+      {"type":"B737-8","roles":["medium","short"],"from":2021,"to":null,"weight":4},
+      {"type":"B737-9","roles":["medium","short"],"from":2021,"to":null,"weight":4},
+      {"type":"B737-800","roles":["medium","short"],"from":2006,"to":null,"weight":4},
+      {"type":"A320","roles":["medium","short"],"from":2016,"to":2023,"weight":2},
+      {"type":"A321neo","roles":["medium"],"from":2017,"to":2023,"weight":2},
+      {"type":"B737-700","roles":["short"],"from":1998,"to":null,"weight":2},
+      {"type":"E175","roles":["short"],"from":2015,"to":null,"weight":3}
+    ],
+    "B6": [
+      {"type":"A320","roles":["medium","short"],"from":2000,"to":null,"weight":5},
+      {"type":"A321","roles":["medium","short"],"from":2014,"to":null,"weight":4},
+      {"type":"A321neo","roles":["long","medium"],"from":2019,"to":null,"weight":4},
+      {"type":"A220-300","roles":["medium","short"],"from":2020,"to":null,"weight":3},
+      {"type":"E190","roles":["short"],"from":2005,"to":2025,"weight":3}
+    ],
+    "WN": [
+      {"type":"B737-800","roles":["medium","short"],"from":2012,"to":null,"weight":5},
+      {"type":"B737-700","roles":["medium","short"],"from":1997,"to":null,"weight":4},
+      {"type":"B737-8","roles":["medium","short"],"from":2017,"to":null,"weight":4}
+    ],
+    "LH": [
+      {"type":"A350-900","roles":["long"],"from":2017,"to":null,"weight":5},
+      {"type":"B747-400","roles":["long"],"from":1989,"to":null,"weight":3},
+      {"type":"B787-9","roles":["long"],"from":2022,"to":null,"weight":3},
+      {"type":"A330-300","roles":["long"],"from":2004,"to":null,"weight":2},
+      {"type":"A321","roles":["medium","short"],"from":1994,"to":null,"weight":4},
+      {"type":"A320","roles":["short"],"from":1989,"to":null,"weight":4},
+      {"type":"A319","roles":["short"],"from":1996,"to":null,"weight":3}
+    ],
+    "OS": [
+      {"type":"B787-9","roles":["long"],"from":2024,"to":null,"weight":5},
+      {"type":"B777-200","roles":["long"],"from":1997,"to":null,"weight":4},
+      {"type":"A320","roles":["medium","short"],"from":1995,"to":null,"weight":4},
+      {"type":"A321","roles":["short"],"from":1995,"to":null,"weight":3},
+      {"type":"E195","roles":["short"],"from":2015,"to":null,"weight":3}
+    ],
+    "EI": [
+      {"type":"A330-300","roles":["long"],"from":2007,"to":null,"weight":5},
+      {"type":"A330-200","roles":["long"],"from":2001,"to":null,"weight":3},
+      {"type":"A321neo","roles":["long","medium"],"from":2019,"to":null,"weight":3},
+      {"type":"A320","roles":["short"],"from":1998,"to":null,"weight":4}
+    ],
+    "KE": [
+      {"type":"B777-300","roles":["long"],"from":2009,"to":null,"weight":5},
+      {"type":"B787-9","roles":["long"],"from":2017,"to":null,"weight":4},
+      {"type":"A330-300","roles":["long","medium"],"from":1998,"to":null,"weight":3},
+      {"type":"B737-900","roles":["medium","short"],"from":2001,"to":null,"weight":3}
+    ],
+    "AT": [
+      {"type":"B787-8","roles":["long"],"from":2014,"to":null,"weight":5},
+      {"type":"B787-9","roles":["long"],"from":2017,"to":null,"weight":4},
+      {"type":"B737-800","roles":["medium","short"],"from":2000,"to":null,"weight":4}
+    ],
+    "JL": [
+      {"type":"A350-1000","roles":["long"],"from":2024,"to":null,"weight":5},
+      {"type":"B777-300","roles":["long"],"from":2004,"to":null,"weight":4},
+      {"type":"B787-9","roles":["long"],"from":2012,"to":null,"weight":4},
+      {"type":"A350-900","roles":["medium"],"from":2019,"to":null,"weight":3},
+      {"type":"B737-800","roles":["short"],"from":2007,"to":null,"weight":3}
+    ],
+    "SQ": [
+      {"type":"A350-900","roles":["long"],"from":2016,"to":null,"weight":5},
+      {"type":"B787-10","roles":["long","medium"],"from":2018,"to":null,"weight":4},
+      {"type":"B737-8","roles":["medium","short"],"from":2021,"to":null,"weight":3}
+    ],
+    "AY": [
+      {"type":"A350-900","roles":["long"],"from":2015,"to":null,"weight":5},
+      {"type":"A330-300","roles":["long"],"from":2009,"to":null,"weight":3},
+      {"type":"A321","roles":["medium","short"],"from":2011,"to":null,"weight":4},
+      {"type":"A320","roles":["short"],"from":1999,"to":null,"weight":3}
+    ],
+    "HA": [
+      {"type":"A330-200","roles":["long","medium"],"from":2010,"to":null,"weight":5},
+      {"type":"B787-9","roles":["long"],"from":2024,"to":null,"weight":3},
+      {"type":"A321neo","roles":["medium"],"from":2018,"to":null,"weight":3}
+    ],
+    "AV": [
+      {"type":"B787-8","roles":["long"],"from":2014,"to":null,"weight":4},
+      {"type":"A320neo","roles":["medium","short"],"from":2016,"to":null,"weight":4},
+      {"type":"A320","roles":["medium","short"],"from":2000,"to":null,"weight":4}
+    ],
+    "TP": [
+      {"type":"A330-900","roles":["long"],"from":2018,"to":null,"weight":5},
+      {"type":"A321neo","roles":["long","medium"],"from":2018,"to":null,"weight":3},
+      {"type":"A320","roles":["short"],"from":1999,"to":null,"weight":3}
+    ],
+    "AF": [
+      {"type":"B777-300","roles":["long"],"from":2004,"to":null,"weight":4},
+      {"type":"A350-900","roles":["long"],"from":2019,"to":null,"weight":4},
+      {"type":"A220-300","roles":["medium","short"],"from":2021,"to":null,"weight":4},
+      {"type":"A320","roles":["short"],"from":1990,"to":null,"weight":3}
+    ],
+    "IB": [
+      {"type":"A350-900","roles":["long"],"from":2018,"to":null,"weight":4},
+      {"type":"A321neo","roles":["medium"],"from":2019,"to":null,"weight":3},
+      {"type":"A320","roles":["short"],"from":1999,"to":null,"weight":4}
+    ],
+    "EN": [
+      {"type":"E195","roles":["short","medium"],"from":2015,"to":null,"weight":5},
+      {"type":"E190","roles":["short"],"from":2010,"to":null,"weight":3}
+    ],
+    "5J": [
+      {"type":"A320","roles":["medium","short"],"from":2005,"to":null,"weight":5},
+      {"type":"A321neo","roles":["medium","short"],"from":2018,"to":null,"weight":3},
+      {"type":"AT76","roles":["short"],"from":2008,"to":null,"weight":2}
+    ],
+    "DG": [
+      {"type":"AT76","roles":["short"],"from":2015,"to":null,"weight":5},
+      {"type":"DH8D","roles":["short"],"from":2010,"to":null,"weight":3}
+    ],
+    "3K": [
+      {"type":"A320","roles":["medium","short"],"from":2004,"to":null,"weight":5},
+      {"type":"A320neo","roles":["medium"],"from":2018,"to":null,"weight":3}
+    ]
+  }
+}

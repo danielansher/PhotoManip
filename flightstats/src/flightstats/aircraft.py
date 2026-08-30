@@ -119,9 +119,90 @@ def _plausible(type_key: str, year: int | None) -> bool:
     if first and year < first:
         return False
     status = (ref.get("service_status") or "").lower()
-    if "retired from passenger service" in status and year >= 2021:
+    if "retired" in status and year >= 2021:
         return False
     return True
+
+
+@lru_cache(maxsize=1)
+def _fleets() -> dict[str, list[dict]]:
+    path = REF / "carrier_fleets.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text()).get("fleets", {})
+
+
+@lru_cache(maxsize=1)
+def _known() -> list[dict]:
+    path = REF / "known_aircraft.json"
+    if not path.exists():
+        return []
+    return json.loads(path.read_text()).get("known", [])
+
+
+def known_for(airline: str | None, flight_number: str | None, flight_date: str | None):
+    """A type confirmed for this flight, if one is on record."""
+    if not (airline and flight_number):
+        return None
+    best = None
+    for rule in _known():
+        if rule.get("airline") != airline or str(rule.get("flight_number")) != str(flight_number):
+            continue
+        if rule.get("date") and rule["date"] != flight_date:
+            continue
+        # A dated rule is more specific than an undated one.
+        if best is None or (rule.get("date") and not best.get("date")):
+            best = rule
+    return best
+
+
+def role_for(distance_km: float | None) -> str | None:
+    """Which fleet role a leg of this length is normally flown by."""
+    if distance_km is None:
+        return None
+    if distance_km > 5000:
+        return "long"
+    if distance_km >= 2000:
+        return "medium"
+    return "short"
+
+
+def infer_from_fleet(
+    airline: str | None, flight_date: str | None, distance_km: float | None
+) -> tuple[str | None, str]:
+    """Pick the most representative type the carrier flew in that role and year.
+
+    This is the primary method: the route dump is a 2014 snapshot and is badly
+    wrong for long-haul, where it still proposes 747s for carriers that have
+    since replaced them with 787s and A350s.
+    """
+    role = role_for(distance_km)
+    if not (airline and role):
+        return None, "unknown"
+    entries = _fleets().get(airline.upper())
+    if not entries:
+        return None, "unknown"
+    year = None
+    if flight_date:
+        try:
+            year = date.fromisoformat(flight_date).year
+        except ValueError:
+            year = None
+    year = year or date.today().year
+
+    best, best_w = None, -1
+    for e in entries:
+        if role not in e.get("roles", []):
+            continue
+        if year < e.get("from", 0):
+            continue
+        if e.get("to") is not None and year > e["to"]:
+            continue
+        if not _plausible(e["type"], year):
+            continue
+        if e.get("weight", 0) > best_w:
+            best, best_w = e["type"], e.get("weight", 0)
+    return (best, "inferred-fleet") if best else (None, "unknown")
 
 
 def infer(

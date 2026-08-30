@@ -1,19 +1,19 @@
 {
-  "generated": "2026-08-29",
+  "generated": "2026-08-30",
   "headline": {
     "flights_flown": 176,
     "flights_upcoming": 10,
-    "total_km": 566605,
-    "total_mi": 352072,
+    "total_km": 560268,
+    "total_mi": 348134,
     "total_hours": 900.3,
     "unique_airports": 73,
     "unique_countries": 25,
-    "unique_airlines": 21,
+    "unique_airlines": 20,
     "unique_aircraft_types": 19,
     "first_flight": "2015-01-09",
     "last_flight": "2026-08-23",
-    "equator_laps": 14.14,
-    "pct_to_moon": 147.4,
+    "equator_laps": 13.98,
+    "pct_to_moon": 145.8,
     "domestic": 104,
     "international": 71
   },
@@ -366,7 +366,7 @@
     {
       "key": "B6",
       "label": "JetBlue Airways",
-      "count": 11
+      "count": 12
     },
     {
       "key": "WN",
@@ -406,49 +406,39 @@
   ],
   "top_aircraft": [
     {
+      "key": "B737-900",
+      "label": "Boeing 737-900ER",
+      "count": 26
+    },
+    {
+      "key": "A321neo",
+      "label": "Airbus A321neo",
+      "count": 26
+    },
+    {
       "key": "B737-800",
       "label": "Boeing 737-800",
-      "count": 20
+      "count": 23
     },
     {
       "key": "A320",
       "label": "Airbus A320",
-      "count": 17
-    },
-    {
-      "key": "B757-200",
-      "label": "Boeing 757-200",
-      "count": 15
-    },
-    {
-      "key": "A319",
-      "label": "Airbus A319",
-      "count": 14
-    },
-    {
-      "key": "B737-900",
-      "label": "Boeing 737-900ER",
-      "count": 13
-    },
-    {
-      "key": "B767-300",
-      "label": "Boeing 767-300ER",
-      "count": 12
+      "count": 20
     },
     {
       "key": "B777-300",
       "label": "Boeing 777-300ER",
+      "count": 11
+    },
+    {
+      "key": "B737-9",
+      "label": "Boeing 737 MAX 9",
       "count": 9
     },
     {
-      "key": "CRJ-900",
-      "label": "Bombardier CRJ900",
-      "count": 6
-    },
-    {
-      "key": "CRJ-700",
-      "label": "Bombardier CRJ700",
-      "count": 6
+      "key": "A350-900",
+      "label": "Airbus A350-900",
+      "count": 8
     },
     {
       "key": "A321",
@@ -456,22 +446,38 @@
       "count": 5
     },
     {
-      "key": "B717-200",
-      "label": "Boeing 717-200",
+      "key": "CRJ-700",
+      "label": "Bombardier CRJ700",
+      "count": 5
+    },
+    {
+      "key": "A319",
+      "label": "Airbus A319",
+      "count": 4
+    },
+    {
+      "key": "A330-300",
+      "label": "Airbus A330-300",
       "count": 3
     },
     {
-      "key": "DH8D",
-      "label": "De Havilland Dash 8 Q400",
-      "count": 3
+      "key": "B787-8",
+      "label": "Boeing 787-8 Dreamliner",
+      "count": 2
     }
   ],
-  "top_aircraft_confirmed": [],
+  "top_aircraft_confirmed": [
+    {
+      "key": "A350-1000",
+      "label": "Airbus A350-1000",
+      "count": 1
+    }
+  ],
   "top_countries": [
     {
       "key": "US",
       "label": "US",
-      "count": 237
+      "count": 236
     },
     {
       "key": "ES",
@@ -514,6 +520,11 @@
       "count": 6
     },
     {
+      "key": "IT",
+      "label": "IT",
+      "count": 4
+    },
+    {
       "key": "KR",
       "label": "KR",
       "count": 4
@@ -521,11 +532,6 @@
     {
       "key": "PT",
       "label": "PT",
-      "count": 4
-    },
-    {
-      "key": "IE",
-      "label": "IE",
       "count": 4
     }
   ],
@@ -631,7 +637,7 @@
     {
       "year": 2023,
       "flights": 19,
-      "km": 69094,
+      "km": 62757,
       "hours": 92.5
     },
     {
@@ -734,16 +740,16 @@
     "distance_mi": 176.1,
     "international": false,
     "airline_name": "Cebgo",
-    "aircraft_key": "DH8D",
-    "aircraft_provenance": "inferred-market",
-    "aircraft_label": "De Havilland Dash 8 Q400",
-    "aircraft_manufacturer": "De Havilland Canada",
-    "aircraft_family": "Dash 8",
-    "aircraft_first_delivery": 2000,
-    "aircraft_production": "paused",
+    "aircraft_key": "AT76",
+    "aircraft_provenance": "inferred-fleet",
+    "aircraft_label": "ATR 72-600",
+    "aircraft_manufacturer": "ATR",
+    "aircraft_family": "ATR 72",
+    "aircraft_first_delivery": 2011,
+    "aircraft_production": "current",
     "aircraft_service_status": "in service",
     "aircraft_body": "regional",
-    "aircraft_type_age_at_flight": 22,
+    "aircraft_type_age_at_flight": 11,
     "tail_number": null,
     "is_self": null,
     "upcoming": false,
@@ -780,16 +786,16 @@
       "distance_mi": 1519.6,
       "international": false,
       "airline_name": "Delta Air Lines",
-      "aircraft_key": "A319",
-      "aircraft_provenance": "inferred-route",
-      "aircraft_label": "Airbus A319",
+      "aircraft_key": "A321neo",
+      "aircraft_provenance": "inferred-fleet",
+      "aircraft_label": "Airbus A321neo",
       "aircraft_manufacturer": "Airbus",
-      "aircraft_family": "A320ceo",
-      "aircraft_first_delivery": 1996,
-      "aircraft_production": "ended",
+      "aircraft_family": "A320neo",
+      "aircraft_first_delivery": 2017,
+      "aircraft_production": "current",
       "aircraft_service_status": "in service",
       "aircraft_body": "narrow",
-      "aircraft_type_age_at_flight": 30,
+      "aircraft_type_age_at_flight": 9,
       "tail_number": null,
       "is_self": null,
       "upcoming": true,
@@ -825,16 +831,16 @@
       "distance_mi": 1519.6,
       "international": false,
       "airline_name": "Delta Air Lines",
-      "aircraft_key": "A319",
-      "aircraft_provenance": "inferred-route",
-      "aircraft_label": "Airbus A319",
+      "aircraft_key": "A321neo",
+      "aircraft_provenance": "inferred-fleet",
+      "aircraft_label": "Airbus A321neo",
       "aircraft_manufacturer": "Airbus",
-      "aircraft_family": "A320ceo",
-      "aircraft_first_delivery": 1996,
-      "aircraft_production": "ended",
+      "aircraft_family": "A320neo",
+      "aircraft_first_delivery": 2017,
+      "aircraft_production": "current",
       "aircraft_service_status": "in service",
       "aircraft_body": "narrow",
-      "aircraft_type_age_at_flight": 30,
+      "aircraft_type_age_at_flight": 9,
       "tail_number": null,
       "is_self": null,
       "upcoming": true,
@@ -870,16 +876,16 @@
       "distance_mi": 4241.6,
       "international": true,
       "airline_name": "Austrian Airlines",
-      "aircraft_key": null,
-      "aircraft_provenance": "unknown",
-      "aircraft_label": null,
-      "aircraft_manufacturer": null,
-      "aircraft_family": null,
-      "aircraft_first_delivery": null,
-      "aircraft_production": null,
-      "aircraft_service_status": null,
-      "aircraft_body": null,
-      "aircraft_type_age_at_flight": null,
+      "aircraft_key": "B787-9",
+      "aircraft_provenance": "inferred-fleet",
+      "aircraft_label": "Boeing 787-9 Dreamliner",
+      "aircraft_manufacturer": "Boeing",
+      "aircraft_family": "787",
+      "aircraft_first_delivery": 2014,
+      "aircraft_production": "current",
+      "aircraft_service_status": "in service",
+      "aircraft_body": "wide",
+      "aircraft_type_age_at_flight": 12,
       "tail_number": null,
       "is_self": null,
       "upcoming": true,
@@ -915,16 +921,16 @@
       "distance_mi": 199.1,
       "international": true,
       "airline_name": "Austrian Airlines",
-      "aircraft_key": "DH8D",
-      "aircraft_provenance": "inferred-route",
-      "aircraft_label": "De Havilland Dash 8 Q400",
-      "aircraft_manufacturer": "De Havilland Canada",
-      "aircraft_family": "Dash 8",
-      "aircraft_first_delivery": 2000,
-      "aircraft_production": "paused",
+      "aircraft_key": "A320",
+      "aircraft_provenance": "inferred-fleet",
+      "aircraft_label": "Airbus A320",
+      "aircraft_manufacturer": "Airbus",
+      "aircraft_family": "A320ceo",
+      "aircraft_first_delivery": 1988,
+      "aircraft_production": "ended",
       "aircraft_service_status": "in service",
-      "aircraft_body": "regional",
-      "aircraft_type_age_at_flight": 26,
+      "aircraft_body": "narrow",
+      "aircraft_type_age_at_flight": 38,
       "tail_number": null,
       "is_self": null,
       "upcoming": true,
@@ -1005,16 +1011,16 @@
       "distance_mi": 4317.5,
       "international": true,
       "airline_name": null,
-      "aircraft_key": "B767-300",
-      "aircraft_provenance": "inferred-market",
-      "aircraft_label": "Boeing 767-300ER",
-      "aircraft_manufacturer": "Boeing",
-      "aircraft_family": "767",
-      "aircraft_first_delivery": 1988,
-      "aircraft_production": "ended",
-      "aircraft_service_status": "in service, ageing",
-      "aircraft_body": "wide",
-      "aircraft_type_age_at_flight": 39,
+      "aircraft_key": null,
+      "aircraft_provenance": "unknown",
+      "aircraft_label": null,
+      "aircraft_manufacturer": null,
+      "aircraft_family": null,
+      "aircraft_first_delivery": null,
+      "aircraft_production": null,
+      "aircraft_service_status": null,
+      "aircraft_body": null,
+      "aircraft_type_age_at_flight": null,
       "tail_number": null,
       "is_self": true,
       "upcoming": true,
@@ -1095,16 +1101,16 @@
       "distance_mi": 6757.5,
       "international": true,
       "airline_name": "Japan Airlines",
-      "aircraft_key": null,
-      "aircraft_provenance": "unknown",
-      "aircraft_label": null,
-      "aircraft_manufacturer": null,
-      "aircraft_family": null,
-      "aircraft_first_delivery": null,
-      "aircraft_production": null,
-      "aircraft_service_status": null,
-      "aircraft_body": null,
-      "aircraft_type_age_at_flight": null,
+      "aircraft_key": "A350-1000",
+      "aircraft_provenance": "inferred-fleet",
+      "aircraft_label": "Airbus A350-1000",
+      "aircraft_manufacturer": "Airbus",
+      "aircraft_family": "A350",
+      "aircraft_first_delivery": 2018,
+      "aircraft_production": "current",
+      "aircraft_service_status": "in service",
+      "aircraft_body": "wide",
+      "aircraft_type_age_at_flight": 9,
       "tail_number": null,
       "is_self": null,
       "upcoming": true,
@@ -1140,16 +1146,16 @@
       "distance_mi": 2037.9,
       "international": true,
       "airline_name": "United Airlines",
-      "aircraft_key": "A321",
-      "aircraft_provenance": "inferred-market",
-      "aircraft_label": "Airbus A321",
-      "aircraft_manufacturer": "Airbus",
-      "aircraft_family": "A320ceo",
-      "aircraft_first_delivery": 1994,
-      "aircraft_production": "ended",
+      "aircraft_key": "B737-9",
+      "aircraft_provenance": "inferred-fleet",
+      "aircraft_label": "Boeing 737 MAX 9",
+      "aircraft_manufacturer": "Boeing",
+      "aircraft_family": "737 MAX",
+      "aircraft_first_delivery": 2018,
+      "aircraft_production": "current",
       "aircraft_service_status": "in service",
       "aircraft_body": "narrow",
-      "aircraft_type_age_at_flight": 33,
+      "aircraft_type_age_at_flight": 9,
       "tail_number": null,
       "is_self": null,
       "upcoming": true,
@@ -1206,9 +1212,10 @@
     "excluded_booked_for_others": 5,
     "excluded_cancelled": 2,
     "aircraft_provenance": {
-      "inferred-market": 52,
-      "unknown": 42,
-      "inferred-route": 82
+      "unknown": 23,
+      "inferred-market": 18,
+      "inferred-fleet": 134,
+      "confirmed": 1
     },
     "destination_confidence": {
       "exact": 116,

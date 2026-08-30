@@ -194,8 +194,19 @@ def enrich(rec: dict, today: date) -> dict:
     key = AC.normalise(rec.get("aircraft_type"))
     prov = "confirmed" if key else "unknown"
     if not key:
-        key, prov = AC.infer(rec.get("airline"), rec.get("origin"),
-                             rec.get("destination"), rec.get("date"))
+        # A type on record for this flight outranks every inference.
+        hit = AC.known_for(rec.get("airline"), rec.get("flight_number"), rec.get("date"))
+        if hit:
+            key, prov = hit["type"], "confirmed"
+            rec["aircraft_note"] = hit.get("note")
+    if not key:
+        key, prov = AC.infer_from_fleet(rec.get("airline"), rec.get("date"),
+                                        rec.get("distance_km"))
+    if not key:
+        # Route equipment is a last resort and only trustworthy short-haul.
+        if (rec.get("distance_km") or 0) < 2000:
+            key, prov = AC.infer(rec.get("airline"), rec.get("origin"),
+                                 rec.get("destination"), rec.get("date"))
     rec["aircraft_key"] = key
     rec["aircraft_provenance"] = prov
     info = AC.describe(key, rec.get("date"))

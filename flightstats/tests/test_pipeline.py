@@ -181,3 +181,48 @@ class TestCorrectnessRules:
             self._rec(date="2026-06-05"),
         ])
         assert len(out) == 2
+
+
+class TestFleetInference:
+    """Regressions for the bug where a 2014 route snapshot assigned 747-400s to
+    carriers that had long since replaced them, and never proposed a 787 or A350."""
+
+    def test_confirmed_type_beats_any_inference(self):
+        hit = AC.known_for("VS", "26", "2026-04-14")
+        assert hit and hit["type"] == "A350-1000"
+
+    def test_virgin_transatlantic_is_not_a_retired_747(self):
+        key, prov = AC.infer_from_fleet("VS", "2026-04-14", 5540)
+        assert key == "A350-1000"
+        assert prov == "inferred-fleet"
+
+    def test_carrier_gets_the_747_only_while_it_flew_one(self):
+        assert AC.infer_from_fleet("VS", "2015-06-01", 5540)[0] != "A350-1000"
+        assert AC.infer_from_fleet("UA", "2027-01-07", 11228)[0] != "B747-400"
+
+    def test_long_haul_picks_a_widebody(self):
+        for airline, when in [("UA", "2027-01-07"), ("JL", "2027-01-09"), ("AA", "2025-02-06")]:
+            key, _ = AC.infer_from_fleet(airline, when, 9000)
+            assert AC.reference()[key]["body"] == "wide", (airline, key)
+
+    def test_short_haul_picks_a_narrowbody(self):
+        key, _ = AC.infer_from_fleet("WN", "2024-05-01", 900)
+        assert AC.reference()[key]["body"] in {"narrow", "regional"}
+
+    def test_role_bands(self):
+        assert AC.role_for(6000) == "long"
+        assert AC.role_for(3000) == "medium"
+        assert AC.role_for(800) == "short"
+
+    def test_unknown_carrier_yields_nothing_rather_than_a_guess(self):
+        assert AC.infer_from_fleet("ZZ", "2026-01-01", 6000) == (None, "unknown")
+
+
+class TestCodeAndPlaceFixes:
+    def test_numeric_only_carrier_code_is_rejected(self):
+        assert AL._valid_code("11") is False
+        assert AL._valid_code("B6") is True
+        assert AL.to_iata("11") is None
+
+    def test_florence_resolves_to_italy_not_south_carolina(self):
+        assert A.candidates("Florence") == ["FLR"]

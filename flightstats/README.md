@@ -30,9 +30,18 @@ Airline booking email does **not** carry the aircraft type for most flights —
 verified against Delta, United, American and Navan confirmations. So:
 
 - **Confirmed** — the type was stated in the booking record.
-- **Inferred** — taken from equipment the carrier scheduled on that route in the
-  OpenFlights snapshot, filtered so a type can never predate the flight or be one
-  already retired from passenger service by then. Directionally useful, not gospel.
+- **Inferred from fleet** — the primary method. `data/ref/carrier_fleets.json`
+  records what each carrier actually operated, by role (long-haul widebody /
+  medium / short) and by year; the leg's great-circle distance picks the role and
+  the date picks the fleet. This replaced inference from the OpenFlights route
+  dump, which is a 2014 snapshot: it was assigning 747-400s to Virgin Atlantic in
+  2026 and United in 2027 — both retired theirs years earlier — and never once
+  proposed a 787 or A350 across forty long-haul flights.
+- **Historic route equipment** — the old method, now a last resort and only used
+  under 2000 km, where fleets have turned over far less.
+- **Known** — `data/ref/known_aircraft.json` records types confirmed by the
+  traveller or a document. These outrank every inference. Add an entry and rebuild
+  when you spot a wrong one.
 - **Airframe age and retirement status need a tail number**, which booking mail
   never contains. `aircraft.lookup_tail()` is wired for a provider; set
   `FLIGHTSTATS_AERO_API_KEY` to enable it. Unconfigured it returns `None` — the

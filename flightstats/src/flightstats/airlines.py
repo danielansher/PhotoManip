@@ -73,13 +73,19 @@ def _openflights() -> dict[str, str]:
     return out
 
 
+def _valid_code(code: str) -> bool:
+    """A real IATA carrier code is two characters with at least one letter."""
+    return len(code) == 2 and any(c.isalpha() for c in code)
+
+
 def to_iata(name: str | None) -> str | None:
     if not name:
         return None
     n = re.sub(r"\s+", " ", name.strip().lower())
     n = re.sub(r"\b(air ?lines?|airways|air)\b\s*$", "", n).strip() or n
-    if len(name.strip()) == 2 and name.strip().isupper():
-        return name.strip()
+    raw = name.strip()
+    if len(raw) == 2 and raw.isupper():
+        return raw if _valid_code(raw) else None
     for key in (n, n + " airlines", n + " airways"):
         if key in CURATED:
             return CURATED[key]
