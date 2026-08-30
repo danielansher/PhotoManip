@@ -199,9 +199,19 @@ def enrich(rec: dict, today: date) -> dict:
         if hit:
             key, prov = hit["type"], "confirmed"
             rec["aircraft_note"] = hit.get("note")
+    op = AC.resolve_operator(rec.get("airline"), rec.get("flight_number"),
+                             rec.get("origin"), rec.get("destination"))
+    rec["operator"] = op["operator"]
+    rec["operator_kind"] = op["kind"]
+    rec["operator_note"] = op["label"]
+    rec["operator_name"] = AL.name_for().get(op["operator"] or "", op["operator"])
+    rec["codeshare"] = op["kind"] == "codeshare"
     if not key:
-        key, prov = AC.infer_from_fleet(rec.get("airline"), rec.get("date"),
-                                        rec.get("distance_km"))
+        key, prov = AC.infer_from_fleet(
+            op["operator"], rec.get("date"), rec.get("distance_km"),
+            role_override="regional" if op["kind"] == "regional" else None)
+        if key and op["kind"] == "codeshare":
+            prov = "inferred-fleet-operator"
     if not key:
         # Route equipment is a last resort and only trustworthy short-haul.
         if (rec.get("distance_km") or 0) < 2000:

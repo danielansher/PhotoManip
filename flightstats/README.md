@@ -39,6 +39,22 @@ verified against Delta, United, American and Navan confirmations. So:
   proposed a 787 or A350 across forty long-haul flights.
 - **Historic route equipment** — the old method, now a last resort and only used
   under 2000 km, where fleets have turned over far less.
+### Who actually flew it
+
+A marketing flight number says who sold the seat, not who flew the aircraft, so
+aircraft is resolved against the **operating** carrier:
+
+- `data/ref/flight_number_bands.json` splits each carrier's numbers into
+  mainline, regional affiliate and codeshare blocks. A Delta Connection or
+  United Express number now draws from that carrier's regional jets rather than
+  its mainline narrowbodies.
+- `data/ref/codeshare_operators.json` names the partner on a codeshare — Delta
+  5922 LHR–JFK is Virgin Atlantic, American 8649/8652 LAX–MAD is Iberia — and
+  the aircraft comes from that partner's fleet.
+- A codeshare whose operator is not on record is left blank rather than credited
+  to the marketing carrier, so a partner's widebody never becomes American metal
+  by default.
+
 - **Known** — `data/ref/known_aircraft.json` records types confirmed by the
   traveller or a document. These outrank every inference. Add an entry and rebuild
   when you spot a wrong one.

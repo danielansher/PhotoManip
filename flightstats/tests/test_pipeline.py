@@ -226,3 +226,40 @@ class TestCodeAndPlaceFixes:
 
     def test_florence_resolves_to_italy_not_south_carolina(self):
         assert A.candidates("Florence") == ["FLR"]
+
+
+class TestOperatorResolution:
+    """A marketing flight number says who sold the seat, not who flew the plane.
+    Crediting a partner's widebody to the marketing carrier was the bug here."""
+
+    def test_named_codeshare_resolves_to_the_operating_carrier(self):
+        op = AC.resolve_operator("DL", "5922", "LHR", "JFK")
+        assert op["operator"] == "VS" and op["kind"] == "codeshare"
+
+    def test_codeshare_uses_the_operators_fleet_not_the_marketers(self):
+        op = AC.resolve_operator("AA", "8649", "LAX", "MAD")
+        assert op["operator"] == "IB"
+        key, _ = AC.infer_from_fleet(op["operator"], "2019-06-28", 9385)
+        assert key in {"A350-900", "A330-300", "A330-200"}
+
+    def test_regional_band_yields_a_regional_jet_not_a_mainline_narrowbody(self):
+        op = AC.resolve_operator("DL", "5439", "GSO", "LGA")
+        assert op["kind"] == "regional"
+        key, _ = AC.infer_from_fleet(op["operator"], "2026-08-23", 750,
+                                     role_override="regional")
+        assert AC.reference()[key]["body"] == "regional"
+
+    def test_unnamed_codeshare_is_not_credited_to_the_marketing_carrier(self):
+        op = AC.resolve_operator("UA", "8123", "EWR", "FCO")
+        assert op["kind"] == "codeshare"
+        assert op["operator"] is None
+        assert AC.infer_from_fleet(op["operator"], "2024-01-01", 7000) == (None, "unknown")
+
+    def test_mainline_number_is_left_alone(self):
+        op = AC.resolve_operator("DL", "78", "JFK", "PRG")
+        assert op["kind"] == "mainline" and op["operator"] == "DL"
+
+    def test_partner_carriers_have_fleets_to_draw_on(self):
+        for code in ["IB", "NH", "PR", "EK", "AZ", "KL", "SQ", "JL", "VS"]:
+            key, _ = AC.infer_from_fleet(code, "2024-06-01", 9000)
+            assert key is not None, code

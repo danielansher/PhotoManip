@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "purpose": "A marketing flight number tells you who sold the seat, not who flew the aircraft. US carriers publish their numbers in blocks: mainline, regional affiliate, and codeshare. Reading the block is what separates a mainline A321neo from a Delta Connection E175, and an American ticket from an Iberia widebody.",
+    "kinds": "mainline = the marketing carrier flies it; regional = an affiliate flies a regional jet in that carrier's colours; codeshare = a partner airline operates it entirely.",
+    "note": "Ranges shift over time and are approximate at the edges. A flight resolved through a band is marked operator_source=band so the inference stays visible."
+  },
+  "bands": {
+    "DL": [
+      {"from": 3000, "to": 5999, "kind": "regional", "label": "Delta Connection"},
+      {"from": 6000, "to": 9999, "kind": "codeshare"}
+    ],
+    "UA": [
+      {"from": 3000, "to": 5999, "kind": "regional", "label": "United Express"},
+      {"from": 6000, "to": 9999, "kind": "codeshare"}
+    ],
+    "AA": [
+      {"from": 3000, "to": 3999, "kind": "regional", "label": "American Eagle"},
+      {"from": 5000, "to": 5999, "kind": "regional", "label": "American Eagle"},
+      {"from": 6000, "to": 9999, "kind": "codeshare"}
+    ],
+    "AS": [
+      {"from": 2000, "to": 2999, "kind": "regional", "label": "Horizon / SkyWest"}
+    ],
+    "LH": [
+      {"from": 5000, "to": 9999, "kind": "codeshare"}
+    ],
+    "AY": [
+      {"from": 5000, "to": 9999, "kind": "codeshare"}
+    ]
+  },
+  "_codeshare_note": "Which partner operates a codeshare depends on the route, so bands only flag it. Named operators live in codeshare_operators.json."
+}

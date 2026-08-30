@@ -1,0 +1,34 @@
+{
+  "_meta": {
+    "purpose": "Who actually operates a flight sold under someone else's code. Without this, a ticket bought on Delta or American is credited to Delta or American metal even when a partner flew it.",
+    "matching": "airline + flight_number, optionally narrowed by route or date. Most specific rule wins.",
+    "how_to_extend": "Add an entry with the operating carrier's IATA code; aircraft then comes from that carrier's fleet."
+  },
+  "operators": [
+    {
+      "airline": "DL", "flight_number": "5922", "route": "LHR-JFK",
+      "operator": "VS", "operator_flight": "VS153",
+      "note": "Delta-coded transatlantic operated by Virgin Atlantic (A350-1000 / A330-900neo)."
+    },
+    {
+      "airline": "AA", "flight_number": "8649", "route": "LAX-MAD",
+      "operator": "IB", "operator_flight": "IB6170",
+      "note": "American-coded, operated by Iberia."
+    },
+    {
+      "airline": "AA", "flight_number": "8652", "route": "MAD-LAX",
+      "operator": "IB",
+      "note": "American-coded, operated by Iberia (return of IB6170)."
+    },
+    {
+      "airline": "AA", "flight_number": "8604", "route": "MAD-AGP",
+      "operator": "IB",
+      "note": "American-coded Iberia domestic Spain sector."
+    },
+    {
+      "airline": "AA", "flight_number": "8525", "route": "VLC-MAD",
+      "operator": "IB",
+      "note": "American-coded Iberia domestic Spain sector."
+    }
+  ]
+}

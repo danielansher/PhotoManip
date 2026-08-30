@@ -156,6 +156,69 @@ def known_for(airline: str | None, flight_number: str | None, flight_date: str |
     return best
 
 
+@lru_cache(maxsize=1)
+def _bands() -> dict[str, list[dict]]:
+    path = REF / "flight_number_bands.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text()).get("bands", {})
+
+
+@lru_cache(maxsize=1)
+def _codeshares() -> list[dict]:
+    path = REF / "codeshare_operators.json"
+    if not path.exists():
+        return []
+    return json.loads(path.read_text()).get("operators", [])
+
+
+def resolve_operator(
+    airline: str | None,
+    flight_number: str | None,
+    origin: str | None = None,
+    destination: str | None = None,
+) -> dict:
+    """Work out who actually flies a flight sold under `airline`'s code.
+
+    A marketing flight number says who sold the seat. US carriers publish their
+    numbers in blocks -- mainline, regional affiliate, codeshare -- so the block
+    plus a table of named partners is what separates a mainline narrowbody from
+    a Delta Connection E175 or an Iberia widebody on an American ticket.
+
+    Returns {operator, kind, label, source}; `operator` is None when a codeshare
+    is detected but the partner is not on record.
+    """
+    out = {"operator": airline, "kind": "mainline", "label": None, "source": "marketing"}
+    if not airline:
+        return out
+    route = f"{origin}-{destination}" if origin and destination else None
+
+    for rule in _codeshares():
+        if rule.get("airline") != airline:
+            continue
+        if str(rule.get("flight_number")) != str(flight_number):
+            continue
+        if rule.get("route") and route and rule["route"] != route:
+            continue
+        return {"operator": rule.get("operator"), "kind": "codeshare",
+                "label": rule.get("note"), "source": "codeshare-table"}
+
+    try:
+        n = int(str(flight_number))
+    except (TypeError, ValueError):
+        return out
+    for band in _bands().get(airline.upper(), []):
+        if band["from"] <= n <= band["to"]:
+            if band["kind"] == "regional":
+                # Still that carrier's fleet, but the regional half of it.
+                return {"operator": airline, "kind": "regional",
+                        "label": band.get("label"), "source": "band"}
+            # Codeshare with no named partner: do not credit it to the marketer.
+            return {"operator": None, "kind": "codeshare",
+                    "label": "operator not identified", "source": "band"}
+    return out
+
+
 def role_for(distance_km: float | None) -> str | None:
     """Which fleet role a leg of this length is normally flown by."""
     if distance_km is None:
@@ -168,7 +231,10 @@ def role_for(distance_km: float | None) -> str | None:
 
 
 def infer_from_fleet(
-    airline: str | None, flight_date: str | None, distance_km: float | None
+    airline: str | None,
+    flight_date: str | None,
+    distance_km: float | None,
+    role_override: str | None = None,
 ) -> tuple[str | None, str]:
     """Pick the most representative type the carrier flew in that role and year.
 
@@ -176,7 +242,7 @@ def infer_from_fleet(
     wrong for long-haul, where it still proposes 747s for carriers that have
     since replaced them with 787s and A350s.
     """
-    role = role_for(distance_km)
+    role = role_override or role_for(distance_km)
     if not (airline and role):
         return None, "unknown"
     entries = _fleets().get(airline.upper())

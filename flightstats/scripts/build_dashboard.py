@@ -39,6 +39,8 @@ def main() -> int:
         "bf": f.get("booked_for"), "cab": f.get("cabin"), "seat": f.get("seat"),
         "pnr": f.get("pnr"), "conf": (f.get("dest_confidence") or "").split("+")[0],
         "intl": f.get("international"), "y": f.get("year"),
+        "op": f.get("operator"), "opn": f.get("operator_name"),
+        "opk": f.get("operator_kind"), "cs": f.get("codeshare"),
     } for f in flights]
 
     payload = {"stats": stats, "flights": compact, "airports": aps, "world": world}

@@ -9,7 +9,7 @@
     "unique_airports": 73,
     "unique_countries": 25,
     "unique_airlines": 20,
-    "unique_aircraft_types": 19,
+    "unique_aircraft_types": 20,
     "first_flight": "2015-01-09",
     "last_flight": "2026-08-23",
     "equator_laps": 13.98,
@@ -408,37 +408,37 @@
     {
       "key": "B737-900",
       "label": "Boeing 737-900ER",
-      "count": 26
+      "count": 25
     },
     {
       "key": "A321neo",
       "label": "Airbus A321neo",
-      "count": 26
-    },
-    {
-      "key": "B737-800",
-      "label": "Boeing 737-800",
-      "count": 23
+      "count": 25
     },
     {
       "key": "A320",
       "label": "Airbus A320",
-      "count": 20
+      "count": 22
+    },
+    {
+      "key": "B737-800",
+      "label": "Boeing 737-800",
+      "count": 21
+    },
+    {
+      "key": "A350-900",
+      "label": "Airbus A350-900",
+      "count": 9
     },
     {
       "key": "B777-300",
       "label": "Boeing 777-300ER",
-      "count": 11
+      "count": 9
     },
     {
       "key": "B737-9",
       "label": "Boeing 737 MAX 9",
       "count": 9
-    },
-    {
-      "key": "A350-900",
-      "label": "Airbus A350-900",
-      "count": 8
     },
     {
       "key": "A321",
@@ -461,8 +461,8 @@
       "count": 3
     },
     {
-      "key": "B787-8",
-      "label": "Boeing 787-8 Dreamliner",
+      "key": "E175",
+      "label": "Embraer E175",
       "count": 2
     }
   ],
@@ -695,6 +695,11 @@
     "distance_mi": 8510.0,
     "international": true,
     "airline_name": null,
+    "operator": null,
+    "operator_kind": "mainline",
+    "operator_note": null,
+    "operator_name": null,
+    "codeshare": false,
     "aircraft_key": null,
     "aircraft_provenance": "unknown",
     "aircraft_label": null,
@@ -740,6 +745,11 @@
     "distance_mi": 176.1,
     "international": false,
     "airline_name": "Cebgo",
+    "operator": "DG",
+    "operator_kind": "mainline",
+    "operator_note": null,
+    "operator_name": "Cebgo",
+    "codeshare": false,
     "aircraft_key": "AT76",
     "aircraft_provenance": "inferred-fleet",
     "aircraft_label": "ATR 72-600",
@@ -786,6 +796,11 @@
       "distance_mi": 1519.6,
       "international": false,
       "airline_name": "Delta Air Lines",
+      "operator": "DL",
+      "operator_kind": "mainline",
+      "operator_note": null,
+      "operator_name": "Delta Air Lines",
+      "codeshare": false,
       "aircraft_key": "A321neo",
       "aircraft_provenance": "inferred-fleet",
       "aircraft_label": "Airbus A321neo",
@@ -831,6 +846,11 @@
       "distance_mi": 1519.6,
       "international": false,
       "airline_name": "Delta Air Lines",
+      "operator": "DL",
+      "operator_kind": "mainline",
+      "operator_note": null,
+      "operator_name": "Delta Air Lines",
+      "codeshare": false,
       "aircraft_key": "A321neo",
       "aircraft_provenance": "inferred-fleet",
       "aircraft_label": "Airbus A321neo",
@@ -876,6 +896,11 @@
       "distance_mi": 4241.6,
       "international": true,
       "airline_name": "Austrian Airlines",
+      "operator": "OS",
+      "operator_kind": "mainline",
+      "operator_note": null,
+      "operator_name": "Austrian Airlines",
+      "codeshare": false,
       "aircraft_key": "B787-9",
       "aircraft_provenance": "inferred-fleet",
       "aircraft_label": "Boeing 787-9 Dreamliner",
@@ -921,6 +946,11 @@
       "distance_mi": 199.1,
       "international": true,
       "airline_name": "Austrian Airlines",
+      "operator": "OS",
+      "operator_kind": "mainline",
+      "operator_note": null,
+      "operator_name": "Austrian Airlines",
+      "codeshare": false,
       "aircraft_key": "A320",
       "aircraft_provenance": "inferred-fleet",
       "aircraft_label": "Airbus A320",
@@ -966,6 +996,11 @@
       "distance_mi": 172.7,
       "international": true,
       "airline_name": null,
+      "operator": null,
+      "operator_kind": "mainline",
+      "operator_note": null,
+      "operator_name": null,
+      "codeshare": false,
       "aircraft_key": "DH8D",
       "aircraft_provenance": "inferred-market",
       "aircraft_label": "De Havilland Dash 8 Q400",
@@ -1011,6 +1046,11 @@
       "distance_mi": 4317.5,
       "international": true,
       "airline_name": null,
+      "operator": null,
+      "operator_kind": "mainline",
+      "operator_note": null,
+      "operator_name": null,
+      "codeshare": false,
       "aircraft_key": null,
       "aircraft_provenance": "unknown",
       "aircraft_label": null,
@@ -1056,6 +1096,11 @@
       "distance_mi": 356.1,
       "international": true,
       "airline_name": null,
+      "operator": null,
+      "operator_kind": "mainline",
+      "operator_note": null,
+      "operator_name": null,
+      "codeshare": false,
       "aircraft_key": "CRJ-700",
       "aircraft_provenance": "inferred-market",
       "aircraft_label": "Bombardier CRJ700",
@@ -1101,6 +1146,11 @@
       "distance_mi": 6757.5,
       "international": true,
       "airline_name": "Japan Airlines",
+      "operator": "JL",
+      "operator_kind": "mainline",
+      "operator_note": null,
+      "operator_name": "Japan Airlines",
+      "codeshare": false,
       "aircraft_key": "A350-1000",
       "aircraft_provenance": "inferred-fleet",
       "aircraft_label": "Airbus A350-1000",
@@ -1146,6 +1196,11 @@
       "distance_mi": 2037.9,
       "international": true,
       "airline_name": "United Airlines",
+      "operator": "UA",
+      "operator_kind": "mainline",
+      "operator_note": null,
+      "operator_name": "United Airlines",
+      "codeshare": false,
       "aircraft_key": "B737-9",
       "aircraft_provenance": "inferred-fleet",
       "aircraft_label": "Boeing 737 MAX 9",
@@ -1191,6 +1246,11 @@
       "distance_mi": 1505.3,
       "international": true,
       "airline_name": "Singapore Airlines",
+      "operator": "SQ",
+      "operator_kind": "mainline",
+      "operator_note": null,
+      "operator_name": "Singapore Airlines",
+      "codeshare": false,
       "aircraft_key": "B737-8",
       "aircraft_provenance": "confirmed",
       "aircraft_label": "Boeing 737 MAX 8",
@@ -1214,7 +1274,8 @@
     "aircraft_provenance": {
       "unknown": 23,
       "inferred-market": 18,
-      "inferred-fleet": 134,
+      "inferred-fleet": 129,
+      "inferred-fleet-operator": 5,
       "confirmed": 1
     },
     "destination_confidence": {
